@@ -1,0 +1,67 @@
+# Research a topic on the web, choose the angle, and get a one-page brief with sources.
+# The research step uses Claude Code's built-in web tools; no MCP servers are needed.
+name: topic-brief
+description: Research a topic on the web, choose the angle, and get a one-page brief with sources.
+agent: claude-code
+inputs:
+  audience: a general reader
+input-fields:
+  - path: topic
+    label: Topic
+    type: text
+    required: true
+    description: What the brief is about (for example "heat pumps in cold climates").
+  - path: audience
+    label: Audience
+    type: text
+    description: Who will read the brief (for example "my team lead" or "a general reader").
+
+nodes:
+  - id: research
+    label: Research the topic
+    type: agent
+    mcp: []
+    tools: [WebSearch, WebFetch]
+    timeout: 15m
+    prompt: |-
+      Research {{inputs.topic}} for {{inputs.audience}}.
+
+      Search the web and read the most useful sources. Prefer primary sources, official data and
+      recent work; note the date of anything time-sensitive. Collect the key findings, each with the
+      URL it came from. Do not include a finding you could not trace to a source.
+
+      Then propose three or four distinct angles a one-page brief could take, each with a short
+      title and two sentences on what it would cover and why it would matter to the reader.
+    output-schema:
+      summary: string
+      findings: [{ point: string, source: string }]
+      angles: [{ title: string, pitch: string }]
+
+  - id: angle
+    label: Choose the angle
+    type: gate
+    kind: ask
+    prompt: >-
+      Show the angles proposed by the research step and ask the person to choose exactly one.
+      Also ask for an optional note on anything the brief should stress or leave out.
+
+  - id: brief
+    label: Write the brief
+    type: agent
+    mcp: []
+    tools: none
+    context: all
+    prompt: |-
+      Write a one-page brief (about 500 words) on {{inputs.topic}} for {{inputs.audience}}, taking the
+      angle chosen at the gate and following any note given there.
+
+      Use only the findings from the research step; do not add facts that are not in them.
+      Structure: a title, a three-sentence summary, the key points, what is uncertain or disputed,
+      and a numbered list of the sources you used (title or site, and URL).
+
+      Return the brief as Markdown under `brief_markdown`, and its title under `title`.
+    output-schema: { title: string, brief_markdown: string }
+
+edges:
+  - research -> angle
+  - angle -> brief

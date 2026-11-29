@@ -1,0 +1,102 @@
+# Turn a topic and a number of weeks into a study plan you approve or change, then a short self-quiz.
+# Self-contained: no MCP servers and no built-in tools, so it runs with any agent CLI.
+name: study-plan
+description: Write a week-by-week study plan for a topic, let you approve or change it, then quiz you on week one.
+inputs:
+  weeks: 4
+  hours-per-week: 5
+  level: beginner
+  goal: a solid working grasp of the fundamentals
+input-fields:
+  - path: topic
+    label: Topic
+    type: text
+    required: true
+    description: What you want to learn (for example "linear algebra" or "Spanish for travel").
+  - path: weeks
+    label: Number of weeks
+    type: number
+    description: How many weeks the plan should cover.
+  - path: hours-per-week
+    label: Hours per week
+    type: number
+    description: How much time you can give it each week.
+  - path: level
+    label: Starting level
+    type: choose-one
+    description: What you already know about the topic.
+    options:
+      - { label: Beginner, value: beginner }
+      - { label: Some background, value: intermediate }
+      - { label: Advanced, value: advanced }
+  - path: goal
+    label: Goal
+    type: long-text
+    description: What you want to be able to do at the end, or the exam you are preparing for.
+
+nodes:
+  - id: plan
+    label: Draft the plan
+    type: agent
+    mcp: []
+    tools: none
+    prompt: |-
+      Write a {{inputs.weeks}}-week study plan for {{inputs.topic}}.
+      The learner is at {{inputs.level}} level and has about {{inputs.hours-per-week}} hours a week.
+      Their goal: {{inputs.goal}}
+
+      For each week give a focus, two to four concrete learning goals, suggested activities that fit the
+      time available (reading, exercises, a small project), and how the learner can tell they are ready
+      to move on. Recommend kinds of resources (a textbook chapter, an introductory course, practice
+      problems) rather than specific links you cannot check.
+
+      Return the plan as Markdown under `plan_markdown`, with one heading per week, plus a one-line `summary`.
+    output-schema: { summary: string, plan_markdown: string }
+
+  - id: review
+    label: Approve or change
+    type: gate
+    kind: input
+    message: Keep the plan as it is, or choose "change" and say what to change.
+    summary: "{{nodes.plan.output.plan_markdown}}"
+    options: [keep, change]
+
+  - id: final
+    label: Final plan
+    type: agent
+    mcp: []
+    tools: none
+    prompt: |-
+      Here is a study plan for {{inputs.topic}}:
+
+      {{nodes.plan.output.plan_markdown}}
+
+      The learner answered "{{nodes.review.output.option}}" with this comment: {{nodes.review.output.text}}
+
+      If they chose "change", revise the plan to follow their comment and keep everything else.
+      Otherwise return the plan unchanged.
+      Return the plan as Markdown under `plan_markdown`, and a one-line `changes` saying what you changed
+      (or "none").
+    output-schema: { changes: string, plan_markdown: string }
+
+  - id: quiz
+    label: Week one self-quiz
+    type: agent
+    mcp: []
+    tools: none
+    prompt: |-
+      Using this study plan for {{inputs.topic}}:
+
+      {{nodes.final.output.plan_markdown}}
+
+      Write a short self-quiz on the first week's material: five questions that check understanding,
+      not memorised wording. Mix question types (short answer, multiple choice, a small problem).
+      Put the questions first and the answers, each with one line of explanation, in a separate
+      section after them, so the learner can try the questions before reading the answers.
+      Return it as Markdown under `quiz_markdown`.
+    output-schema: { quiz_markdown: string }
+
+edges:
+  - plan -> review
+  - review -> final
+  - final -> quiz

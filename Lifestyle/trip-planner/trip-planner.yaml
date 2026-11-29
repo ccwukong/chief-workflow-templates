@@ -1,0 +1,67 @@
+# Plan a short trip: brainstorm highlights, pick your favourites, get a day-by-day plan.
+# Self-contained: no MCP servers and no built-in tools, so it runs with any agent CLI.
+name: trip-planner
+description: Brainstorm trip highlights, pick your favourites, and get a day-by-day itinerary.
+inputs:
+  days: 3
+  vibe: food-and-culture
+input-fields:
+  - path: destination
+    label: Destination
+    type: text
+    required: true
+    description: City or region you want to visit (for example Kyoto, Japan).
+  - path: days
+    label: Number of days
+    type: number
+    required: false
+    description: How many days to plan for.
+  - path: vibe
+    label: Trip vibe
+    type: choose-one
+    required: false
+    description: The overall style of the itinerary.
+    options:
+      - { label: Food & culture, value: food-and-culture }
+      - { label: Outdoors & nature, value: outdoors-and-nature }
+      - { label: Relaxed & slow, value: relaxed-and-slow }
+
+nodes:
+  - id: brainstorm
+    label: Brainstorm highlights
+    type: agent
+    position: { x: 260, y: 40 }
+    mcp: []
+    tools: none
+    prompt: |-
+      Propose 5 memorable highlights for a {{inputs.days}}-day trip to {{inputs.destination}} with a {{inputs.vibe}} vibe.
+      For each highlight, include a short title, neighborhood or area, why it stands out, and best time of day.
+      Return JSON with a `highlights` list.
+    output-schema:
+      highlights: [{ title: string, area: string, why: string, best_time: string }]
+
+  - id: choose
+    label: Pick your favourites
+    type: gate
+    kind: ask
+    position: { x: 260, y: 190 }
+    prompt: >-
+      Ask the user which of the proposed highlights from the previous step they want to include in their itinerary,
+      plus an optional free-text question for any must-visit spots, pace preference, or dietary notes.
+
+  - id: itinerary
+    label: Write day-by-day plan
+    type: agent
+    position: { x: 260, y: 340 }
+    mcp: []
+    tools: none
+    context: all
+    prompt: |-
+      Write a crisp, practical {{inputs.days}}-day itinerary for {{inputs.destination}} ({{inputs.vibe}} vibe)
+      centred on the highlights and preferences the user picked in the previous gate.
+      Format the itinerary in clear Markdown grouped by day (Morning / Afternoon / Evening) and return it under `itinerary_markdown` along with a one-line `summary`.
+    output-schema: { summary: string, itinerary_markdown: string }
+
+edges:
+  - brainstorm -> choose
+  - choose -> itinerary
