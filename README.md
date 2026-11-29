@@ -29,9 +29,10 @@ Read the full [DISCLAIMER.md](DISCLAIMER.md) before you use these templates.
 | Engineering | [daily-github](Engineering/daily-github/) | Review requests and mentions on GitHub, then act on the ones you pick. |
 | Engineering | [daily-jira](Engineering/daily-jira/) | Jira tickets assigned to you or waiting on you, then act on the ones you pick. |
 | Research | [topic-brief](Research/topic-brief/) | Research a topic on the web, choose the angle, and get a one-page brief with sources. |
+| Finance | [peter-lynch-stock-analysis](Finance/peter-lynch-stock-analysis/) | Analyse one stock ticker with Peter Lynch's six categories and checklists, and get a verdict with the evidence behind it. |
 
 Each category folder also has its own list: [Productivity](Productivity/), [Lifestyle](Lifestyle/),
-[Education](Education/), [Engineering](Engineering/), [Research](Research/).
+[Education](Education/), [Engineering](Engineering/), [Research](Research/), [Finance](Finance/).
 
 ## Use a template in Chief
 

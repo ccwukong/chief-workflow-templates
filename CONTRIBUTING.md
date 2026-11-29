@@ -22,6 +22,7 @@ Templates live in one of these category folders:
 | `Education` | Learning and teaching |
 | `Engineering` | Software work: code review, tickets, repository chores |
 | `Research` | Finding things out and writing it up |
+| `Finance` | Money and markets: company figures, budgets, investment methods (never advice) |
 
 If none fits, say so in the pull request. Do not create a new top-level folder; the validator rejects
 it, and a new category is the maintainers' decision.

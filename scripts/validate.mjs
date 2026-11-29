@@ -9,7 +9,7 @@ import YAML from "yaml";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
-const CATEGORIES = ["Productivity", "Lifestyle", "Education", "Engineering", "Research"];
+const CATEGORIES = ["Productivity", "Lifestyle", "Education", "Engineering", "Research", "Finance"];
 const ROOT_FILES = [
   "README.md",
   "LICENSE",

@@ -1,0 +1,155 @@
+# Analyse one stock ticker the way Peter Lynch describes in "One Up on Wall Street": gather the numbers,
+# walk his decision tree to one of his six categories, confirm it, then run that category's checklist
+# and the two-minute drill. The research step uses Claude Code's built-in web tools; no MCP servers.
+# Educational use only: the result is not investment advice.
+name: peter-lynch-stock-analysis
+description: Analyse one stock ticker with Peter Lynch's six categories and checklists, and get a verdict with the evidence behind it.
+agent: claude-code
+input-fields:
+  - path: ticker
+    label: Ticker
+    type: text
+    required: true
+    description: One ticker, with its exchange if it is ambiguous (for example AAPL, or 7203.T for Toyota on Tokyo).
+
+nodes:
+  - id: facts
+    label: Gather the numbers
+    type: agent
+    mcp: []
+    tools: [WebSearch, WebFetch]
+    timeout: 20m
+    prompt: |-
+      Gather the facts Peter Lynch's method needs for one stock: {{inputs.ticker}}.
+
+      First make sure which company this is: its name, exchange, country and currency. If the ticker
+      is ambiguous or not found, say so in `identity_note` and stop guessing.
+
+      Then search the web and read the most reliable sources you can find (the company's own filings
+      and annual report first, then exchange and financial data sites). For each figure give the
+      value, the period it covers, the source URL and the date it was published or read. If a figure
+      cannot be found, give null and say so; never estimate a number and present it as found.
+
+      Collect:
+      - what the company does and how it makes most of its money, in plain words;
+      - share price and market capitalisation, with the date;
+      - earnings per share for each of the last five years, and the average annual EPS growth;
+      - revenue for the last five years and its growth;
+      - the expected earnings growth for the next three to five years, if analysts publish one;
+      - trailing and forward P/E, the P/E's own five-year range, and the industry's typical P/E;
+      - PEG: P/E divided by the long-term EPS growth rate (state which growth rate you used);
+      - dividend per share, yield, payout ratio and how long it has been paid or raised;
+      - long-term debt, shareholders' equity and debt-to-equity; cash and investments, cash per
+        share, and net cash per share (cash minus long-term debt, divided by shares);
+      - inventories for the last two years against sales growth over the same period;
+      - insider buying and selling in the last twelve months; share buybacks;
+      - institutional ownership and roughly how many analysts cover the stock;
+      - whether profits follow the economic or commodity cycle;
+      - recent losses, restructuring, bankruptcy risk or a recovery under way;
+      - assets that may be worth more than the books say: property, stakes in other companies,
+        patents, brands, tax-loss carryforwards, or cash above the share price.
+    output-schema:
+      identity_note: string
+      company: { name: string, ticker: string, exchange: string, currency: string, business: string }
+      figures: [{ metric: string, value: string, period: string, source: string, as_of: string }]
+      missing: [string]
+
+  - id: classify
+    label: Walk the decision tree
+    type: agent
+    mcp: []
+    tools: none
+    context: all
+    prompt: |-
+      Place {{inputs.ticker}} in one of Peter Lynch's six categories, using only the facts gathered in
+      the step before. Walk the decision tree in this order and record each question, its answer and
+      the figures behind it:
+
+      1. Turnaround: is the company recovering from losses, a near-bankruptcy, or a failed business
+         it is restructuring? If yes, it is a turnaround.
+      2. Asset play: are assets the market overlooks (property, holdings, cash, tax-loss
+         carryforwards, brands) worth a large part of the share price, or more? If yes, asset play.
+      3. Cyclical: do profits rise and fall with the economy or a commodity price (cars, airlines,
+         steel, chemicals, oil, semiconductors and the like)? If yes, cyclical.
+      4. Otherwise, by long-term EPS growth:
+         - below about 5% a year: slow grower;
+         - about 10–12% a year, a large established company: stalwart;
+         - 20% a year or more, sustained: fast grower;
+         - in between, choose the closer one and say why.
+
+      A company can fit two categories; give the best one and the runner-up. Say how confident you are
+      (high, medium or low) and which missing figure, if any, would change the answer.
+    output-schema:
+      category: string
+      runner_up: string
+      confidence: string
+      path: [{ question: string, answer: string, evidence: string }]
+      would_change_it: string
+
+  - id: confirm
+    label: Confirm the category
+    type: gate
+    kind: ask
+    prompt: >-
+      Show the category the classify step chose, its runner-up, its confidence and the decision path,
+      question by question. Ask the person to confirm the category or choose another of the six
+      (slow grower, stalwart, fast grower, cyclical, turnaround, asset play). Also ask, optionally,
+      what they know about the company first-hand (as a customer, in their work or industry), which
+      is the edge Lynch says an ordinary investor has, and how long they would expect to hold it.
+
+  - id: verdict
+    label: Run the checklist and give a verdict
+    type: agent
+    mcp: []
+    tools: none
+    context: all
+    prompt: |-
+      Analyse {{inputs.ticker}} with Peter Lynch's method, in the category confirmed at the gate (use
+      the person's choice if they changed it), using only the facts gathered earlier and what the
+      person said at the gate.
+
+      1. The general checks, for every stock: P/E against the growth rate (a PEG near 0.5 is
+         attractive, near 1 is fair, above 2 is expensive); P/E against its own history and its
+         industry; debt-to-equity and how much of the debt is due soon; net cash per share;
+         inventories growing faster than sales (a warning); insider buying; buybacks; low
+         institutional ownership and little analyst coverage (a plus); and the traits Lynch liked:
+         a dull or unpleasant business, a niche, a product people keep buying, a spin-off, no
+         fashionable story. Note the traits he warned about: the hottest company in the hottest
+         industry, "the next" somebody, diversification into unrelated businesses ("diworseification"),
+         dependence on one customer.
+      2. The checks for its category:
+         - slow grower: the dividend, how long it has been paid and raised, and whether earnings cover it;
+         - stalwart: P/E against growth and its own history, how much it has risen lately, and whether
+           it is diversifying into things it does not know;
+         - fast grower: whether the growth can continue, room left to expand (new markets, new stores),
+           whether expansion is speeding up or slowing, and the balance sheet;
+         - cyclical: where the cycle is now, inventories, capacity and prices; a low P/E near a peak in
+           earnings is a warning, not a bargain;
+         - turnaround: whether it can survive (cash against debt and what is due), what is being fixed,
+           and signs the fix is working;
+         - asset play: what the assets are worth, debt that eats into them, and what could make the
+           market notice (a sale, a spin-off, an activist).
+      3. The two-minute drill: the story in four or five plain sentences, as Lynch asks for: why this
+         stock is interesting, what has to happen for it to do well, and what could go wrong.
+
+      Score each check as pass, caution or fail, with the figure behind it. Then give one verdict:
+      "worth a closer look", "fairly priced: watch it", "avoid for now" or "not enough data", and say
+      what would change it. List the figures that were missing or older than a year.
+
+      Return a report in Markdown under `report_markdown` with these parts: the company in one line;
+      the category and why; the two-minute drill; a table of the checks (check, figure, score, note);
+      red flags; the verdict and what would change it; missing or stale data; sources (URL and date).
+      End the report with this line, exactly: "This analysis is for education only and is not
+      investment advice. Check the figures against the company's filings before acting on them."
+    output-schema:
+      verdict: string
+      category: string
+      two_minute_drill: string
+      checks: [{ check: string, figure: string, score: string, note: string }]
+      red_flags: [string]
+      report_markdown: string
+
+edges:
+  - facts -> classify
+  - classify -> confirm
+  - confirm -> verdict
