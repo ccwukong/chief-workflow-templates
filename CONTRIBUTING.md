@@ -69,7 +69,7 @@ by these sections, with these exact headings:
 | `## What it does` | Each step in order, and everything the template may change or create outside the run |
 | `## Inputs` | Every input: name, type, default, and meaning |
 | `## Requirements` | The agent CLI (and model, if it names one), every MCP server or connected service, any scripts and what they do, and anything else it needs |
-| `## How to import` | The template's raw file link, and the `chief workflow import` command |
+| `## How to import` | The template's folder (`<Category>/<template-name>`) for the Designer's **From templates** tab, its raw file link, and the `chief workflow import` command |
 | `## Publisher` | Your name, your GitHub handle, and how to contact you |
 | `## Support` | Your support terms, for example "best effort through GitHub issues, no SLA" |
 | `## Use at your own risk` | That the person runs it at their own risk and should read it first, with a link to [DISCLAIMER.md](DISCLAIMER.md) |

@@ -41,14 +41,19 @@ one write that happens without a question first.
 
 ## How to import
 
-In the Chief Designer, choose **Import**, then paste this link:
+In Chief's Designer, choose **Import**, then:
 
-```text
-https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Productivity/daily-slack/daily-slack.yaml
-```
+- **Chief 0.4.6 and later:** on the **From templates** tab, type the folder:
 
-or download [`daily-slack.yaml`](daily-slack.yaml) and choose the file from disk. The GitHub page link
-(`https://github.com/ccwukong/chief-workflow-templates/blob/main/Productivity/daily-slack/daily-slack.yaml`) works too; Chief converts it to the raw file.
+  ```text
+  Productivity/daily-slack
+  ```
+
+- **Chief 0.4.5:** paste this link and press **Fetch**:
+
+  ```text
+  https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Productivity/daily-slack/daily-slack.yaml
+  ```
 
 From the command line:
 

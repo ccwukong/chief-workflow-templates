@@ -33,14 +33,19 @@ It reads and changes nothing outside the run: no connected services and no built
 
 ## How to import
 
-In the Chief Designer, choose **Import**, then paste this link:
+In Chief's Designer, choose **Import**, then:
 
-```text
-https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Lifestyle/trip-planner/trip-planner.yaml
-```
+- **Chief 0.4.6 and later:** on the **From templates** tab, type the folder:
 
-or download [`trip-planner.yaml`](trip-planner.yaml) and choose the file from disk. The GitHub page link
-(`https://github.com/ccwukong/chief-workflow-templates/blob/main/Lifestyle/trip-planner/trip-planner.yaml`) works too; Chief converts it to the raw file.
+  ```text
+  Lifestyle/trip-planner
+  ```
+
+- **Chief 0.4.5:** paste this link and press **Fetch**:
+
+  ```text
+  https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Lifestyle/trip-planner/trip-planner.yaml
+  ```
 
 From the command line:
 
