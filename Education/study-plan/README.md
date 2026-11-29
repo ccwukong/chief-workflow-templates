@@ -36,14 +36,19 @@ It reads and changes nothing outside the run: no connected services and no built
 
 ## How to import
 
-In the Chief Designer, choose **Import**, then paste this link:
+In Chief's Designer, choose **Import**, then:
 
-```text
-https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Education/study-plan/study-plan.yaml
-```
+- **Chief 0.4.6 and later:** on the **From templates** tab, type the folder:
 
-or download [`study-plan.yaml`](study-plan.yaml) and choose the file from disk. The GitHub page link
-(`https://github.com/ccwukong/chief-workflow-templates/blob/main/Education/study-plan/study-plan.yaml`) works too; Chief converts it to the raw file.
+  ```text
+  Education/study-plan
+  ```
+
+- **Chief 0.4.5:** paste this link and press **Fetch**:
+
+  ```text
+  https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Education/study-plan/study-plan.yaml
+  ```
 
 From the command line:
 

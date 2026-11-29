@@ -35,14 +35,19 @@ Every write a step performs is listed in its result (`side_effects`).
 
 ## How to import
 
-In the Chief Designer, choose **Import**, then paste this link:
+In Chief's Designer, choose **Import**, then:
 
-```text
-https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Engineering/daily-github/daily-github.yaml
-```
+- **Chief 0.4.6 and later:** on the **From templates** tab, type the folder:
 
-or download [`daily-github.yaml`](daily-github.yaml) and choose the file from disk. The GitHub page link
-(`https://github.com/ccwukong/chief-workflow-templates/blob/main/Engineering/daily-github/daily-github.yaml`) works too; Chief converts it to the raw file.
+  ```text
+  Engineering/daily-github
+  ```
+
+- **Chief 0.4.5:** paste this link and press **Fetch**:
+
+  ```text
+  https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Engineering/daily-github/daily-github.yaml
+  ```
 
 From the command line:
 

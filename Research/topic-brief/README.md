@@ -35,14 +35,19 @@ Check the sources in the brief before you rely on it: the agent can misread a pa
 
 ## How to import
 
-In the Chief Designer, choose **Import**, then paste this link:
+In Chief's Designer, choose **Import**, then:
 
-```text
-https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Research/topic-brief/topic-brief.yaml
-```
+- **Chief 0.4.6 and later:** on the **From templates** tab, type the folder:
 
-or download [`topic-brief.yaml`](topic-brief.yaml) and choose the file from disk. The GitHub page link
-(`https://github.com/ccwukong/chief-workflow-templates/blob/main/Research/topic-brief/topic-brief.yaml`) works too; Chief converts it to the raw file.
+  ```text
+  Research/topic-brief
+  ```
+
+- **Chief 0.4.5:** paste this link and press **Fetch**:
+
+  ```text
+  https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Research/topic-brief/topic-brief.yaml
+  ```
 
 From the command line:
 
