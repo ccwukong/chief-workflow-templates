@@ -28,6 +28,7 @@ Read the full [DISCLAIMER.md](DISCLAIMER.md) before you use these templates.
 | Education | [study-plan](Education/study-plan/) | Write a week-by-week study plan, approve or change it, then take a short self-quiz on week one. |
 | Engineering | [daily-github](Engineering/daily-github/) | Review requests and mentions on GitHub, then act on the ones you pick. |
 | Engineering | [daily-jira](Engineering/daily-jira/) | Jira tickets assigned to you or waiting on you, then act on the ones you pick. |
+| Engineering | [feature-to-jira](Engineering/feature-to-jira/) | Review one feature's requirements with their author until signed off, then plan it in Jira as an epic, stories and subtasks, revise with the team, and estimate. |
 | Research | [topic-brief](Research/topic-brief/) | Research a topic on the web, choose the angle, and get a one-page brief with sources. |
 | Finance | [peter-lynch-stock-analysis](Finance/peter-lynch-stock-analysis/) | Analyse one stock ticker with Peter Lynch's six categories and checklists, and get a verdict with the evidence behind it. |
 
