@@ -23,6 +23,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for each item.
 - [ ] The README has the sections What it does, Inputs, Requirements, How to import, Publisher, Support and Use at your own risk.
 - [ ] CHANGELOG.md has a new `## [x.y.z] — YYYY-MM-DD` entry for this change.
 - [ ] The template is listed in the root README table and in its category README.
+- [ ] `npm run index` was run and `index.json` is committed with the change.
 - [ ] `npm run validate` passes.
 - [ ] I support this template as its publisher, on the terms in its README.
 - [ ] I contribute this template under the Apache License 2.0 and have the right to do so.
