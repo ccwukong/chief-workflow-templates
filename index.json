@@ -48,6 +48,12 @@
           "folder": "Engineering/daily-jira",
           "file": "Engineering/daily-jira/daily-jira.yaml",
           "description": "Tickets assigned to you or waiting on you, then act on the ones you pick."
+        },
+        {
+          "name": "feature-to-jira",
+          "folder": "Engineering/feature-to-jira",
+          "file": "Engineering/feature-to-jira/feature-to-jira.yaml",
+          "description": "Review one feature's requirements with their author until signed off, then plan it in Jira as an epic, stories and subtasks, revise with the team, and estimate."
         }
       ]
     },
