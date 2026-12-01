@@ -48,10 +48,12 @@ The link of the file's page on GitHub
 (`https://github.com/ccwukong/chief-workflow-templates/blob/main/<Category>/<name>/<name>.yaml`) works
 too; Chief converts it to the raw file.
 
-**In the Designer:** choose **Import**. In Chief 0.4.6 and later the dialog opens on **From templates**,
-with this repository's address filled in: type the template's folder, for example `Education/study-plan`,
-and load it. In Chief 0.4.5, paste the template's file link and press **Fetch**. The workflow opens in the
-Designer for you to read before you save or run it.
+**In Chief:** open **Workflows › Design** and choose **Import**. The dialog lists every template here by
+category: pick one and load it. (Chief 0.4.6 to 0.5.0: type the template's folder, for example
+`Education/study-plan`. Chief 0.4.5: paste the template's file link and press **Fetch**.) The workflow
+opens on the canvas for you to read before you save or run it.
+
+The list Chief shows is [index.json](index.json), generated from the template folders by `npm run index`.
 
 **From the command line:**
 

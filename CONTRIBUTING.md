@@ -8,8 +8,10 @@ it is merged. Nothing reaches the `main` branch without that review.
 1. Fork this repository and create a branch.
 2. Add one template folder, `<Category>/<template-name>/`, with exactly three files (below).
 3. Add the template to the table in the root [README.md](README.md) and to its category's README.md.
-4. Check that it imports into Chief, and run `npm ci && npm run validate`.
-5. Open a pull request and fill in the checklist.
+4. Run `npm ci && npm run index` to add it to [index.json](index.json), the list Chief shows in its
+   Import dialog, and commit that file.
+5. Check that it imports into Chief, and run `npm run validate`.
+6. Open a pull request and fill in the checklist.
 
 ## Where a template goes
 
@@ -127,7 +129,12 @@ before you submit it.
 ## Run the validator
 
 The validator checks the repository layout, the three files, the workflow's `name`, the README
-headings, the changelog entries, and that the template is listed in both READMEs. CI runs it on every
+headings, the changelog entries, that the template is listed in both READMEs, and that `index.json`
+matches the template folders.
+
+`index.json` is the one file Chief reads to list the templates, by category, in its Import dialog. It
+is generated from the folders and each workflow's `description`: run `npm run index` after adding,
+renaming or removing a template or changing its description, and never edit it by hand. CI runs it on every
 pull request, and a pull request cannot be merged while it fails.
 
 It needs Node.js 22 or later:

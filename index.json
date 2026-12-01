@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Productivity",
+      "templates": [
+        {
+          "name": "daily-slack",
+          "folder": "Productivity/daily-slack",
+          "file": "Productivity/daily-slack/daily-slack.yaml",
+          "description": "Summarise the last day of Slack, pick what to act on, do it, collect feedback."
+        }
+      ]
+    },
+    {
+      "name": "Lifestyle",
+      "templates": [
+        {
+          "name": "trip-planner",
+          "folder": "Lifestyle/trip-planner",
+          "file": "Lifestyle/trip-planner/trip-planner.yaml",
+          "description": "Brainstorm trip highlights, pick your favourites, and get a day-by-day itinerary."
+        }
+      ]
+    },
+    {
+      "name": "Education",
+      "templates": [
+        {
+          "name": "study-plan",
+          "folder": "Education/study-plan",
+          "file": "Education/study-plan/study-plan.yaml",
+          "description": "Write a week-by-week study plan for a topic, let you approve or change it, then quiz you on week one."
+        }
+      ]
+    },
+    {
+      "name": "Engineering",
+      "templates": [
+        {
+          "name": "daily-github",
+          "folder": "Engineering/daily-github",
+          "file": "Engineering/daily-github/daily-github.yaml",
+          "description": "Review requests and mentions on GitHub, then act on the ones you pick."
+        },
+        {
+          "name": "daily-jira",
+          "folder": "Engineering/daily-jira",
+          "file": "Engineering/daily-jira/daily-jira.yaml",
+          "description": "Tickets assigned to you or waiting on you, then act on the ones you pick."
+        }
+      ]
+    },
+    {
+      "name": "Research",
+      "templates": [
+        {
+          "name": "topic-brief",
+          "folder": "Research/topic-brief",
+          "file": "Research/topic-brief/topic-brief.yaml",
+          "description": "Research a topic on the web, choose the angle, and get a one-page brief with sources."
+        }
+      ]
+    },
+    {
+      "name": "Finance",
+      "templates": [
+        {
+          "name": "peter-lynch-stock-analysis",
+          "folder": "Finance/peter-lynch-stock-analysis",
+          "file": "Finance/peter-lynch-stock-analysis/peter-lynch-stock-analysis.yaml",
+          "description": "Analyse one stock ticker with Peter Lynch's six categories and checklists, and get a verdict with the evidence behind it."
+        }
+      ]
+    }
+  ]
+}

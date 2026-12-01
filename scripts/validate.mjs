@@ -6,12 +6,14 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
+import { buildIndex, indexText } from "./build-index.mjs";
+import { CATEGORIES } from "./categories.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
-const CATEGORIES = ["Productivity", "Lifestyle", "Education", "Engineering", "Research", "Finance"];
 const ROOT_FILES = [
   "README.md",
+  "index.json",
   "LICENSE",
   "DISCLAIMER.md",
   "CONTRIBUTING.md",
@@ -193,6 +195,13 @@ function checkChangelog(path) {
     if (!isRealDate(date)) fail(path, `entry ${version} has an invalid date "${date}"`);
   }
 }
+
+// ── the index ──────────────────────────────────────────────────────────
+// index.json is what Chief reads to list the templates. It is generated, so it is compared with what the
+// folders say rather than checked field by field.
+const indexPath = join(ROOT, "index.json");
+if (!existsSync(indexPath)) fail(indexPath, "missing: run `npm run index` and commit the file");
+else if (read(indexPath) !== indexText(buildIndex(ROOT, CATEGORIES))) fail(indexPath, "out of date: it does not match the template folders. Run `npm run index` and commit the result");
 
 // ── report ─────────────────────────────────────────────────────────────
 if (problems.size) {

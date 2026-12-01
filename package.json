@@ -8,6 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "index": "node scripts/build-index.mjs",
     "validate": "node scripts/validate.mjs"
   },
   "devDependencies": {
