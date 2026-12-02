@@ -33,6 +33,10 @@ Every write a step performs is listed in its result (`side_effects`).
 - **Scripts:** none.
 - **Budget:** warns at USD 2 and stops to ask at USD 4 (only CLIs that report cost are limited).
 
+## Verified
+
+Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Claude Code 2.1.326, using the model the template names or the CLI's default. Against real GitHub through a GitHub MCP server: the plan step, then stopped at the **choose** gate (10 items found). The steps after the gate were not run for this check, so nothing was written. Cost: $0.09.
+
 ## How to import
 
 In Chief's Designer, choose **Import**, then:

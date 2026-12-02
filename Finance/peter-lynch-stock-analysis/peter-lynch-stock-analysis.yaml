@@ -5,6 +5,7 @@
 name: peter-lynch-stock-analysis
 description: Analyse one stock ticker with Peter Lynch's six categories and checklists, and get a verdict with the evidence behind it.
 agent: claude-code
+budget: { warn-usd: 5, max-usd: 15 }
 input-fields:
   - path: ticker
     label: Ticker

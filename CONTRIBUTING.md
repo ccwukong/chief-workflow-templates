@@ -75,6 +75,7 @@ by these sections, with these exact headings:
 | `## Publisher` | Your name, your GitHub handle, and how to contact you |
 | `## Support` | Your support terms, for example "best effort through GitHub issues, no SLA" |
 | `## Use at your own risk` | That the person runs it at their own risk and should read it first, with a link to [DISCLAIMER.md](DISCLAIMER.md) |
+| `## Verified` | When it last ran for real: the date, the Chief and agent CLI versions, what it ran against (end to end, or up to which gate, and that nothing was written past it), and what it cost. Keep it within the last 30 days; a template that writes may stop at the gate before its first write |
 
 Any template in this repository can be used as a model.
 

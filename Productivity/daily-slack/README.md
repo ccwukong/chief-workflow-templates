@@ -39,6 +39,10 @@ one write that happens without a question first.
 - **Scripts:** none.
 - **Budget:** warns at USD 2 and stops to ask at USD 4 (only CLIs that report cost are limited).
 
+## Verified
+
+Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Claude Code 2.1.326, using the model the template names or the CLI's default. Against a real Slack workspace through the claude.ai Slack connector: the plan step, then stopped at the **choose** gate (8 items found). The steps after the gate, which act on what you pick, were not run for this check, so nothing was written. Cost: $0.45.
+
 ## How to import
 
 In Chief's Designer, choose **Import**, then:

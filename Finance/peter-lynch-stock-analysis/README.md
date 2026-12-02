@@ -43,6 +43,10 @@ To analyse several companies, start one run per ticker.
 - **Scripts:** none.
 - **Cost:** the facts step reads many pages; expect a longer run and more tokens than a single prompt.
 
+## Verified
+
+Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Claude Code 2.1.326, using the model the template names or the CLI's default. End to end, with the category gate answered by hand (KO). Cost: **$8.02**, of which $6.61 was the facts step reading web pages (about 724,000 input tokens). Since 1.1.0 the workflow has a budget: Chief warns at $5 and asks before going past $15.
+
 ## How to import
 
 In Chief's Designer, choose **Import**, then:

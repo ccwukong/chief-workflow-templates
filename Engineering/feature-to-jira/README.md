@@ -74,6 +74,10 @@ Every write a step performs is listed in its result (`side_effects`).
   (one every 2 hours); a check reads the comments of every ticket under the epic, so it grows with
   the number of tickets. Lengthen `every:` to spend less.
 
+## Verified
+
+Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Claude Code 2.1.326, using the model the template names or the CLI's default. Against a real Confluence page and Jira board through the Atlassian connector: the board step, the board gate (approved), and the first review round, then stopped at the gate before anything is posted (15 open points found). Nothing was posted or created. Cost: $1.74.
+
 ## How to import
 
 In Chief, open **Workflows › Design**, choose **Import**, and on the **From templates** tab pick

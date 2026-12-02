@@ -33,6 +33,10 @@ It changes nothing outside the run. The research step reads public web pages; no
 
 Check the sources in the brief before you rely on it: the agent can misread a page.
 
+## Verified
+
+Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Claude Code 2.1.326, using the model the template names or the CLI's default. End to end, with the angle gate answered by hand (heat pumps in cold climates). Cost: $1.51, most of it the research step reading web pages.
+
 ## How to import
 
 In Chief's Designer, choose **Import**, then:

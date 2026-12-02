@@ -31,6 +31,10 @@ It reads and changes nothing outside the run: no connected services and no built
   check opening times, prices and bookings yourself.
 - **Scripts:** none.
 
+## Verified
+
+Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Claude Code 2.1.326, using the model the template names or the CLI's default. End to end: every step, with the gate answered by hand (Lisbon, 2 days). Cost: $0.50.
+
 ## How to import
 
 In Chief's Designer, choose **Import**, then:
