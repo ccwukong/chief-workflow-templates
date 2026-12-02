@@ -1,0 +1,26 @@
+name: verified
+
+# Every template ran for real in the last 30 days: the measure Chief's Stage 0 judges its templates by
+# (Chief's docs/task-study.md). A red run here names each template whose "## Verified" date is older;
+# run it for real again and update that section. Pull requests do not run this: a template that has
+# not changed must not block someone else's pull request.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verified:
+    name: verified in the last 30 days
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verified

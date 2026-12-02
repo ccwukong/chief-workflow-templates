@@ -32,11 +32,17 @@ const README_HEADINGS = [
   "## What it does",
   "## Inputs",
   "## Requirements",
+  "## Verified",
   "## How to import",
   "## Publisher",
   "## Support",
   "## Use at your own risk",
 ];
+// `--max-age-days 30`: also fail a template whose Verified date is older than that (the weekly check).
+const ageAt = process.argv.indexOf("--max-age-days");
+const MAX_AGE_DAYS = ageAt >= 0 ? Number(process.argv[ageAt + 1]) : null;
+if (ageAt >= 0 && !(MAX_AGE_DAYS > 0)) { console.error("--max-age-days needs a number of days above 0"); process.exit(2); }
+
 // `## [1.0.0] — 2026-11-29` (an em dash or a hyphen between version and date).
 const CHANGELOG_ENTRY = /^## \[(\d+\.\d+\.\d+)\] [—-] (\d{4}-\d{2}-\d{2})\s*$/gm;
 
@@ -181,6 +187,16 @@ function checkReadme(path) {
   for (const heading of README_HEADINGS) {
     if (!found.has(heading)) fail(path, `missing the heading "${heading}"`);
     else if (!found.get(heading).trim()) fail(path, `the section "${heading}" is empty`);
+  }
+  // When the template last ran for real: a date, and with --max-age-days, a recent one.
+  const verified = found.get("## Verified");
+  if (verified?.trim()) {
+    const date = verified.match(/\b(\d{4}-\d{2}-\d{2})\b/)?.[1];
+    if (!date || !isRealDate(date)) fail(path, 'the section "## Verified" needs the date the template last ran for real, as YYYY-MM-DD');
+    else if (MAX_AGE_DAYS !== null) {
+      const days = Math.floor((Date.now() - Date.parse(`${date}T00:00:00Z`)) / 86_400_000);
+      if (days > MAX_AGE_DAYS) fail(path, `last verified on ${date}, ${days} days ago: run it for real again and update "## Verified" (the limit is ${MAX_AGE_DAYS} days)`);
+    }
   }
 }
 

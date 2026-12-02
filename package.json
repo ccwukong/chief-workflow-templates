@@ -9,7 +9,8 @@
   },
   "scripts": {
     "index": "node scripts/build-index.mjs",
-    "validate": "node scripts/validate.mjs"
+    "validate": "node scripts/validate.mjs",
+    "verified": "node scripts/validate.mjs --max-age-days 30"
   },
   "devDependencies": {
     "yaml": "2.9.1"
