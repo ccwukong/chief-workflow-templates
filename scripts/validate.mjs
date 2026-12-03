@@ -27,7 +27,7 @@ const IGNORED = new Set([".git", "node_modules", ".DS_Store"]);
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // Top-level keys Chief accepts in a workflow. Chief rejects any other key.
-const WORKFLOW_KEYS = new Set(["name", "description", "agent", "budget", "inputs", "input-fields", "nodes", "edges"]);
+const WORKFLOW_KEYS = new Set(["name", "description", "agent", "budget", "inputs", "input-fields", "nodes", "edges", "repo", "trigger", "learn", "takeaway", "keep-runs"]);
 const README_HEADINGS = [
   "## What it does",
   "## Inputs",

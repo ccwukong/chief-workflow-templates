@@ -3,6 +3,7 @@ name: daily-github
 description: Review requests and mentions on GitHub, then act on the ones you pick.
 agent: claude-code
 budget: { warn-usd: 2.00, max-usd: 4.00 }
+learn: true                 # agent steps are told what the last three runs' takeaways say to carry forward
 inputs:
   lookback-hours: 24
   carry-over: null        # filled in when the previous run was restarted from the feedback gate
@@ -28,6 +29,8 @@ nodes:
 
       Still open from before:
       - carried over: {{inputs.carry-over}}
+      - found by the last completed run (empty the first time): {{last-run.nodes.plan.output.items}}
+      Include those that are still open, without duplicates.
     output-schema:
       summary: string
       items: [{ title: string, kind: string, priority: string, url }]
@@ -38,7 +41,7 @@ nodes:
     from: "{{nodes.plan.output.items}}"
 
   - id: act
-    type: map
+    type: for-each
     over: "{{nodes.choose.output.selected}}"
     mode: "{{nodes.choose.output.mode}}"
     max-parallel: 3

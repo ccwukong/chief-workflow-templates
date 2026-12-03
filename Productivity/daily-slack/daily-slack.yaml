@@ -4,6 +4,7 @@ name: daily-slack
 description: Summarise the last day of Slack, pick what to act on, do it, collect feedback.
 agent: claude-code
 budget: { warn-usd: 2.00, max-usd: 4.00 }
+learn: true                 # agent steps are told what the last three runs' takeaways say to carry forward
 inputs:
   lookback-hours: 24
   carry-over: null        # filled in when the previous run was restarted from the feedback gate
@@ -27,7 +28,8 @@ nodes:
       (code-review | doc | jira | other), a priority (P0 most urgent to P3), and the source URL.
 
       Also consider what is still open from before:
-      - carried over from the previous run: {{inputs.carry-over}}
+      - carried over when the previous run was restarted: {{inputs.carry-over}}
+      - found by the last completed run (empty the first time): {{last-run.nodes.plan.output.items}}
       Include those that are still relevant, without duplicates.
     output-schema:
       summary: string
@@ -41,7 +43,7 @@ nodes:
     modes: [all, by-priority, one-by-one]
 
   - id: act
-    type: map
+    type: for-each
     over: "{{nodes.choose.output.selected}}"
     mode: "{{nodes.choose.output.mode}}"      # sequential | parallel, from the gate
     max-parallel: 3

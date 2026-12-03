@@ -3,6 +3,16 @@
 Changes to the `daily-jira` template. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] — 2026-12-03
+
+### Changed
+
+- The act step is a `for-each` step (it was written `map`, which Chief still reads).
+- It learns from earlier runs: `learn: true` gives every agent step what the takeaways of the last three
+  completed runs say to carry forward, and the plan step is given the items the last completed run
+  found, so it carries them without duplicates.
+- Needs Chief 0.6.0 or later, which has `learn` and `{{last-run…}}`.
+
 ## [1.0.2] — 2026-12-02
 
 ### Added

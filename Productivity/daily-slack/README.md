@@ -17,6 +17,11 @@ approval, and say what to change.
 4. **feedback** (gate): shows what was done. Answer `done` to finish, or `restart` to plan again with
    the items still open, which are passed to the next run as `carry-over`.
 
+It runs every day on similar work, so it carries what came before: the plan step is given the items
+the last completed run found (`{{last-run…}}`), and every agent step is told what the takeaways of the
+last three completed runs say to carry forward (`learn: true`; Chief writes a takeaway when a run
+completes, and you can turn takeaways off for it with `takeaway: false`).
+
 Every write a step performs is listed in its result (`side_effects`). Creating the Google Doc is the
 one write that happens without a question first.
 
@@ -29,6 +34,8 @@ one write that happens without a question first.
 
 ## Requirements
 
+- **Chief:** 0.6.0 or later. The template uses `for-each`, `learn` and `{{last-run…}}`; earlier
+  versions refuse the file on import.
 - **Agent CLI:** Claude Code (`agent: claude-code`); the plan step asks for the `sonnet` model. You can
   change `agent:` to another CLI Chief supports, and drop or change `model:` to one that CLI offers.
 - **MCP servers**, connected in your agent CLI for the folder the workflow runs in (check with
@@ -43,21 +50,17 @@ one write that happens without a question first.
 
 Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Claude Code 2.1.326, using the model the template names or the CLI's default. Against a real Slack workspace through the claude.ai Slack connector: the plan step, then stopped at the **choose** gate (8 items found). The steps after the gate, which act on what you pick, were not run for this check, so nothing was written. Cost: $0.45.
 
+Version 1.1.0 (`for-each`, `learn: true` and the previous run's items in the plan step) passes
+`chief workflow validate` on Chief 0.6.0 but has not been run for real yet.
+
 ## How to import
 
-In Chief's Designer, choose **Import**, then:
+In Chief's Designer, choose **Import**: on the **From templates** tab, pick **daily-slack** under
+Productivity. Its folder is `Productivity/daily-slack`, and its file is:
 
-- **Chief 0.4.6 and later:** on the **From templates** tab, type the folder:
-
-  ```text
-  Productivity/daily-slack
-  ```
-
-- **Chief 0.4.5:** paste this link and press **Fetch**:
-
-  ```text
-  https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Productivity/daily-slack/daily-slack.yaml
-  ```
+```text
+https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Productivity/daily-slack/daily-slack.yaml
+```
 
 From the command line:
 

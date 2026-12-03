@@ -15,6 +15,11 @@ with your approval.
 4. **feedback** (gate): shows what was done. Answer `done` to finish, or `restart` to plan again with
    the items still open, which are passed to the next run as `carry-over`.
 
+It runs every day on similar work, so it carries what came before: the plan step is given the items
+the last completed run found (`{{last-run…}}`), and every agent step is told what the takeaways of the
+last three completed runs say to carry forward (`learn: true`; Chief writes a takeaway when a run
+completes, and you can turn takeaways off for it with `takeaway: false`).
+
 Every write a step performs is listed in its result (`side_effects`).
 
 ## Inputs
@@ -26,6 +31,8 @@ Every write a step performs is listed in its result (`side_effects`).
 
 ## Requirements
 
+- **Chief:** 0.6.0 or later. The template uses `for-each`, `learn` and `{{last-run…}}`; earlier
+  versions refuse the file on import.
 - **Agent CLI:** Claude Code (`agent: claude-code`); the plan step asks for the `sonnet` model. You can
   change `agent:` to another CLI Chief supports, and drop or change `model:` to one that CLI offers.
 - **MCP server:** `atlassian` (Jira), connected in your agent CLI for the folder the workflow runs in.
@@ -37,21 +44,17 @@ Every write a step performs is listed in its result (`side_effects`).
 
 Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Claude Code 2.1.326, using the model the template names or the CLI's default. Against a real Jira site through the Atlassian connector: the plan step, then stopped at the **choose** gate (15 items found). The steps after the gate were not run for this check, so nothing was written. Cost: $0.22.
 
+Version 1.1.0 (`for-each`, `learn: true` and the previous run's items in the plan step) passes
+`chief workflow validate` on Chief 0.6.0 but has not been run for real yet.
+
 ## How to import
 
-In Chief's Designer, choose **Import**, then:
+In Chief's Designer, choose **Import**: on the **From templates** tab, pick **daily-jira** under
+Engineering. Its folder is `Engineering/daily-jira`, and its file is:
 
-- **Chief 0.4.6 and later:** on the **From templates** tab, type the folder:
-
-  ```text
-  Engineering/daily-jira
-  ```
-
-- **Chief 0.4.5:** paste this link and press **Fetch**:
-
-  ```text
-  https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Engineering/daily-jira/daily-jira.yaml
-  ```
+```text
+https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Engineering/daily-jira/daily-jira.yaml
+```
 
 From the command line:
 
