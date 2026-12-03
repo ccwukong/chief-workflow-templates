@@ -14,6 +14,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const ROOT_FILES = [
   "README.md",
   "index.json",
+  "mcp-presets.json",
   "LICENSE",
   "DISCLAIMER.md",
   "CONTRIBUTING.md",
@@ -218,6 +219,41 @@ function checkChangelog(path) {
 const indexPath = join(ROOT, "index.json");
 if (!existsSync(indexPath)) fail(indexPath, "missing: run `npm run index` and commit the file");
 else if (read(indexPath) !== indexText(buildIndex(ROOT, CATEGORIES))) fail(indexPath, "out of date: it does not match the template folders. Run `npm run index` and commit the result");
+
+// ── MCP presets ────────────────────────────────────────────────────────
+// mcp-presets.json is what Chief's Settings › MCP servers lists as recommended servers (Chief 0.7 and later). Chief
+// runs only the agent CLI's own `mcp add` with these values, so every field that reaches an argv is checked here as
+// Chief checks it: a slip would show up as a refused list in every Chief.
+const presetsPath = join(ROOT, "mcp-presets.json");
+if (existsSync(presetsPath)) {
+  let doc;
+  try { doc = JSON.parse(read(presetsPath)); } catch (e) { fail(presetsPath, `not valid JSON: ${e.message}`); }
+  if (doc) {
+    if (doc.version !== 1) fail(presetsPath, "`version` must be 1");
+    if (!Array.isArray(doc.presets) || !doc.presets.length) fail(presetsPath, "`presets` must be a non-empty list");
+    const seen = new Set();
+    const text = (x) => typeof x === "string" && x.trim().length > 0;
+    for (const [i, p] of (Array.isArray(doc.presets) ? doc.presets : []).entries()) {
+      const at = `preset ${i + 1}${text(p?.id) ? ` (${p.id})` : ""}`;
+      if (!text(p?.id) || !KEBAB.test(p.id)) fail(presetsPath, `${at}: \`id\` must be lower-case kebab-case`);
+      else if (seen.has(p.id)) fail(presetsPath, `${at}: the id is used twice`);
+      else seen.add(p.id);
+      if (!text(p?.name) || !text(p?.description)) fail(presetsPath, `${at}: needs a \`name\` and a \`description\``);
+      if (p?.homepage !== undefined && !/^https:\/\//.test(p.homepage)) fail(presetsPath, `${at}: \`homepage\` must be an https link`);
+      if (p?.transport === "stdio") {
+        if (!text(p.command)) fail(presetsPath, `${at}: a stdio server needs a \`command\``);
+        if (p.args !== undefined && !(Array.isArray(p.args) && p.args.every((a) => typeof a === "string"))) fail(presetsPath, `${at}: \`args\` must be a list of text`);
+      } else if (p?.transport === "http") {
+        if (!text(p.url) || !/^https:\/\//.test(p.url)) fail(presetsPath, `${at}: an http server needs an https \`url\``);
+      } else fail(presetsPath, `${at}: \`transport\` must be "stdio" or "http"`);
+      for (const v of Array.isArray(p?.values) ? p.values : []) {
+        if (!text(v?.name) || !/^[A-Za-z_][A-Za-z0-9_-]*$/.test(v.name) || !text(v?.label) || (v.kind !== "env" && v.kind !== "header")) fail(presetsPath, `${at}: each value needs a \`name\`, a \`label\` and a \`kind\` ("env" or "header")`);
+        if (v?.format !== undefined && !(text(v.format) && v.format.includes("{value}"))) fail(presetsPath, `${at}: a value's \`format\` must contain {value}`);
+      }
+      if (p?.values !== undefined && !Array.isArray(p.values)) fail(presetsPath, `${at}: \`values\` must be a list`);
+    }
+  }
+}
 
 // ── report ─────────────────────────────────────────────────────────────
 if (problems.size) {

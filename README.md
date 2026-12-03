@@ -71,6 +71,15 @@ Then, before the first run:
 A template you import is your own copy. Change it as you like; it does not update when the template
 here changes. Each template's CHANGELOG.md says what changed between versions.
 
+## Recommended MCP servers
+
+[`mcp-presets.json`](mcp-presets.json) is the short list Chief shows under Settings › MCP servers ›
+**Recommended servers** (Chief 0.7 and later): Brave Search, Chrome DevTools, GitHub and Fetch. Each preset
+is data — the command and arguments, or the URL, and the values a person fills in, such as an API key.
+Chief never writes an agent CLI's configuration: it runs that CLI's own `mcp add` with these values, and a
+CLI without one gets a snippet for its own file. Because Chief reads the list from here, changing a preset
+needs no Chief release. `npm run validate` checks every field the way Chief does.
+
 ## Submit a template
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for the standards a template must meet, then open a pull

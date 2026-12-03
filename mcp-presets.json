@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "id": "brave-search",
+      "name": "Brave Search",
+      "description": "Web, news and forum search through the Brave Search API, so an agent can search without scraping result pages.",
+      "homepage": "https://brave.com/search/api/",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@brave/brave-search-mcp-server"],
+      "values": [
+        { "name": "BRAVE_API_KEY", "label": "Brave Search API key", "kind": "env", "secret": true, "help": "Create one at brave.com/search/api." }
+      ]
+    },
+    {
+      "id": "chrome-devtools",
+      "name": "Chrome DevTools",
+      "description": "A headless Chrome, in a profile of its own, that an agent can open pages in: read what JavaScript renders, follow links and take screenshots.",
+      "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest", "--headless", "--isolated"],
+      "values": []
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "Repositories, issues, pull requests and code search, through GitHub's own remote MCP server.",
+      "homepage": "https://github.com/github/github-mcp-server",
+      "transport": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "values": [
+        { "name": "Authorization", "label": "GitHub personal access token", "kind": "header", "format": "Bearer {value}", "secret": true, "help": "A fine-grained token with only the repositories and permissions the agent needs." }
+      ]
+    },
+    {
+      "id": "fetch",
+      "name": "Fetch",
+      "description": "Fetches a web page and gives the agent its text, for reading a page whose address it already has.",
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+      "requires": "uv, which provides uvx: https://docs.astral.sh/uv/",
+      "transport": "stdio",
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "values": []
+    }
+  ]
+}
