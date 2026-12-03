@@ -21,12 +21,13 @@ It changes nothing outside the run. The research step reads public web pages; no
 
 ## Requirements
 
-- **Agent CLI:** Claude Code (`agent: claude-code`). The research step allows only Claude Code's
-  built-in `WebSearch` and `WebFetch` tools (`tools: [WebSearch, WebFetch]`). On another CLI a tool list
-  does not mean the same thing (for Codex it allows writing in the workspace), so check
-  [Chief's adapter notes](https://github.com/ccwukong/chief/blob/main/docs/workflow-guide.md#agent-clis)
-  before you change `agent:`.
-- **MCP servers:** none (`mcp: []` on every agent step).
+- **Agent CLI:** Claude Code (`agent: claude-code`). The research step searches and reads the web with
+  the CLI's own web tools (Claude Code's `WebSearch` and `WebFetch`): since Chief 0.5.2 a step uses the
+  tools its agent CLI allows, so they must be allowed in Claude Code itself. The brief step has its tools
+  switched off (`tools: none`).
+- **MCP servers:** none by default (`mcp: []` on every agent step). For steadier search, add **Brave
+  Search** in Chief (Settings › MCP servers › Recommended servers, Chief 0.7 and later) and set the
+  research step's `mcp: [brave-search]`.
 - **Network:** the research step fetches web pages. The brief step has no tools.
 - **Scripts:** none.
 - **Time:** the research step may take up to 15 minutes (`timeout: 15m`).
@@ -39,19 +40,12 @@ Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Clau
 
 ## How to import
 
-In Chief's Designer, choose **Import**, then:
+In Chief's Designer, choose **Import**: on the **From templates** tab, pick **topic-brief** under
+Research. Its folder is `Research/topic-brief`, and its file is:
 
-- **Chief 0.4.6 and later:** on the **From templates** tab, type the folder:
-
-  ```text
-  Research/topic-brief
-  ```
-
-- **Chief 0.4.5:** paste this link and press **Fetch**:
-
-  ```text
-  https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Research/topic-brief/topic-brief.yaml
-  ```
+```text
+https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Research/topic-brief/topic-brief.yaml
+```
 
 From the command line:
 

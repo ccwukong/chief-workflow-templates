@@ -20,8 +20,7 @@ nodes:
   - id: research
     label: Research the topic
     type: agent
-    mcp: []
-    tools: [WebSearch, WebFetch]
+    mcp: []                # or [brave-search], once added in Chief (Settings › MCP servers › Recommended)
     timeout: 15m
     prompt: |-
       Research {{inputs.topic}} for {{inputs.audience}}.

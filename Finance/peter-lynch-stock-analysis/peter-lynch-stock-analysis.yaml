@@ -17,8 +17,7 @@ nodes:
   - id: facts
     label: Gather the numbers
     type: agent
-    mcp: []
-    tools: [WebSearch, WebFetch]
+    mcp: []                # or [brave-search], once added in Chief (Settings › MCP servers › Recommended)
     timeout: 20m
     prompt: |-
       Gather the facts Peter Lynch's method needs for one stock: {{inputs.ticker}}.

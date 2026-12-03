@@ -37,9 +37,13 @@ To analyse several companies, start one run per ticker.
 ## Requirements
 
 - **Agent CLI:** Claude Code (`agent: claude-code`), because the facts step uses its built-in web tools.
-  Another agent CLI can run it if you change `agent:` and give the facts step that CLI's web access.
-- **MCP servers:** none (`mcp: []` on every agent step).
-- **Built-in tools:** `WebSearch` and `WebFetch` on the facts step only; the other steps have none.
+  Another agent CLI can run it if you change `agent:` and that CLI can reach the web.
+- **MCP servers:** none by default (`mcp: []` on every agent step). For steadier search, add **Brave
+  Search** in Chief (Settings › MCP servers › Recommended servers, Chief 0.7 and later) and set the facts
+  step's `mcp: [brave-search]`.
+- **Built-in tools:** the facts step uses the web tools Claude Code allows (`WebSearch`, `WebFetch`):
+  since Chief 0.5.2 a step uses the tools its agent CLI allows. The other steps have theirs switched off
+  (`tools: none`).
 - **Scripts:** none.
 - **Cost:** the facts step reads many pages; expect a longer run and more tokens than a single prompt.
 
@@ -49,19 +53,12 @@ Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Clau
 
 ## How to import
 
-In Chief's Designer, choose **Import**, then:
+In Chief's Designer, choose **Import**: on the **From templates** tab, pick **peter-lynch-stock-analysis** under
+Finance. Its folder is `Finance/peter-lynch-stock-analysis`, and its file is:
 
-- **Chief 0.4.6 and later:** on the **From templates** tab, type the folder:
-
-  ```text
-  Finance/peter-lynch-stock-analysis
-  ```
-
-- **Chief 0.4.5:** paste this link and press **Fetch**:
-
-  ```text
-  https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Finance/peter-lynch-stock-analysis/peter-lynch-stock-analysis.yaml
-  ```
+```text
+https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Finance/peter-lynch-stock-analysis/peter-lynch-stock-analysis.yaml
+```
 
 From the command line:
 

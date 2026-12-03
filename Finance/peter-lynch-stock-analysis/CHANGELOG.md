@@ -3,6 +3,14 @@
 Changes to the `peter-lynch-stock-analysis` template. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] — 2026-12-03
+
+### Changed
+
+- The facts step no longer lists `tools: [WebSearch, WebFetch]`: Chief ignores a step's tool list since
+  0.5.2, and the step uses the web tools Claude Code allows. Brave Search can be added as its MCP server.
+- How to import: Chief lists the templates to pick from on the **From templates** tab.
+
 ## [1.1.0] — 2026-12-02
 
 ### Added

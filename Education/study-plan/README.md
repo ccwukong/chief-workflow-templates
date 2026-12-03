@@ -40,19 +40,12 @@ Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Clau
 
 ## How to import
 
-In Chief's Designer, choose **Import**, then:
+In Chief's Designer, choose **Import**: on the **From templates** tab, pick **study-plan** under
+Education. Its folder is `Education/study-plan`, and its file is:
 
-- **Chief 0.4.6 and later:** on the **From templates** tab, type the folder:
-
-  ```text
-  Education/study-plan
-  ```
-
-- **Chief 0.4.5:** paste this link and press **Fetch**:
-
-  ```text
-  https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Education/study-plan/study-plan.yaml
-  ```
+```text
+https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Education/study-plan/study-plan.yaml
+```
 
 From the command line:
 

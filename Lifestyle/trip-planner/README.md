@@ -37,19 +37,12 @@ Last run for real on 2026-12-02 with a pre-release build of Chief 0.5.2 and Clau
 
 ## How to import
 
-In Chief's Designer, choose **Import**, then:
+In Chief's Designer, choose **Import**: on the **From templates** tab, pick **trip-planner** under
+Lifestyle. Its folder is `Lifestyle/trip-planner`, and its file is:
 
-- **Chief 0.4.6 and later:** on the **From templates** tab, type the folder:
-
-  ```text
-  Lifestyle/trip-planner
-  ```
-
-- **Chief 0.4.5:** paste this link and press **Fetch**:
-
-  ```text
-  https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Lifestyle/trip-planner/trip-planner.yaml
-  ```
+```text
+https://raw.githubusercontent.com/ccwukong/chief-workflow-templates/main/Lifestyle/trip-planner/trip-planner.yaml
+```
 
 From the command line:
 
